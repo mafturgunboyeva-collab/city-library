@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · City Library{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <p class="display-4 fw-semibold text-library mb-2">{{ code }}</p>
+  <h1 class="h4">{{ title }}</h1>
+  <p class="text-muted">{{ message }}</p>
+  <a class="btn btn-library" href="{{ url_for('list_books') }}">Back to books</a>
+</div>
+{% endblock %}

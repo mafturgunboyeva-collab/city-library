@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} · City Library{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <a href="{{ url_for('list_books') }}" class="btn btn-link px-0">&larr; All books</a>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('edit', book_id=book.id) }}" class="btn btn-outline-secondary btn-sm">Edit</a>
+    <a href="{{ url_for('view', book_id=book.id, confirm_delete=1) }}" class="btn btn-outline-danger btn-sm">Delete</a>
+  </div>
+</div>
+
+{% if confirm_delete %}
+<div class="alert alert-danger d-flex flex-wrap align-items-center gap-2">
+  <span class="me-auto">Delete &ldquo;{{ book.title }}&rdquo;? This cannot be undone.</span>
+  <form method="post" action="{{ url_for('delete', book_id=book.id) }}">
+    <button class="btn btn-danger btn-sm">Yes, delete</button>
+  </form>
+  <a href="{{ url_for('view', book_id=book.id) }}" class="btn btn-outline-secondary btn-sm">Cancel</a>
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-md-4 col-lg-3">
+    <img class="cover rounded border w-100" src="{{ book.imageUrl or url_for('static', filename='no-cover.svg') }}" alt="Cover of {{ book.title }}">
+  </div>
+  <div class="col-md-8 col-lg-9">
+    <h1 class="h3 mb-1">{{ book.title }}</h1>
+    <p class="text-muted mb-2">by {{ book.author or 'Unknown' }}</p>
+    <p>{% include "_status_badge.html" %}</p>
+    <dl class="row small mb-3">
+      {% if book.publishedDate %}<dt class="col-sm-3">Published</dt><dd class="col-sm-9">{{ book.publishedDate }}</dd>{% endif %}
+      {% if book.isbn %}<dt class="col-sm-3">ISBN</dt><dd class="col-sm-9">{{ book.isbn }}</dd>{% endif %}
+      {% if book.status == 'borrowed' %}
+        <dt class="col-sm-3">Borrowed by</dt><dd class="col-sm-9">{{ book.borrower }}</dd>
+        <dt class="col-sm-3">Due back</dt><dd class="col-sm-9 {{ 'text-danger fw-semibold' if book.overdue }}">{{ book.dueDate }}</dd>
+      {% endif %}
+    </dl>
+    {% if book.description %}<p class="description">{{ book.description }}</p>{% endif %}
+
+    <div class="card mt-4">
+      <div class="card-body">
+        {% if book.status == 'borrowed' %}
+          <h2 class="h6">Return this book</h2>
+          <form method="post" action="{{ url_for('return_book', book_id=book.id) }}">
+            <button class="btn btn-library">Mark as returned</button>
+          </form>
+        {% else %}
+          <h2 class="h6">Lend this book</h2>
+          <form method="post" action="{{ url_for('borrow', book_id=book.id) }}" class="row g-2" novalidate>
+            <div class="col-md-6">
+              <label class="form-label small" for="borrower">Borrower name</label>
+              <input class="form-control {{ 'is-invalid' if loan_errors.borrower }}" id="borrower" name="borrower"
+                     value="{{ loan_values.get('borrower', '') }}" maxlength="60">
+              {% if loan_errors.borrower %}<div class="invalid-feedback">{{ loan_errors.borrower }}</div>{% endif %}
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small" for="days">Loan length (days)</label>
+              <input class="form-control {{ 'is-invalid' if loan_errors.days }}" id="days" name="days" type="number"
+                     min="1" max="30" value="{{ loan_values.get('days', '') }}">
+              {% if loan_errors.days %}<div class="invalid-feedback">{{ loan_errors.days }}</div>{% endif %}
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <button class="btn btn-library w-100">Lend book</button>
+            </div>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <h2 class="h6 mt-4">Loan history</h2>
+    {% if loans %}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Borrower</th><th>Borrowed</th><th>Due</th><th>Returned</th></tr></thead>
+        <tbody>
+        {% for loan in loans %}
+          <tr>
+            <td>{{ loan.borrower }}</td>
+            <td>{{ loan.borrowedDate }}</td>
+            <td>{{ loan.dueDate }}</td>
+            <td>{% if loan.returnedDate %}{{ loan.returnedDate }}{% elif loan.overdue %}<span class="badge text-bg-danger">Overdue</span>{% else %}Not returned{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted small">This book has never been borrowed.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

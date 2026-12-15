@@ -1,0 +1,3 @@
+{% if book.overdue %}<span class="badge text-bg-danger">Overdue</span>
+{% elif book.status == 'borrowed' %}<span class="badge text-bg-warning">Borrowed</span>
+{% else %}<span class="badge text-bg-success">Available</span>{% endif %}

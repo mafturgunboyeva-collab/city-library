@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Loans · City Library{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Loans</h1>
+{% if loans %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Book</th><th>Borrower</th><th>Borrowed</th><th>Due</th><th>Returned</th></tr></thead>
+      <tbody>
+      {% for loan in loans %}
+        <tr>
+          <td><a href="{{ url_for('view', book_id=loan.bookId) }}">{{ loan.bookTitle }}</a></td>
+          <td>{{ loan.borrower }}</td>
+          <td>{{ loan.borrowedDate }}</td>
+          <td>{{ loan.dueDate }}</td>
+          <td>{% if loan.returnedDate %}{{ loan.returnedDate }}{% elif loan.overdue %}<span class="badge text-bg-danger">Overdue</span>{% else %}Not returned{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<p class="text-muted">No books have been borrowed yet.</p>
+{% endif %}
+{% endblock %}
