@@ -1,0 +1,16 @@
+:root { --library: #0f766e; --library-dark: #115e59; }
+body { background: #f4f5f7; }
+.library-nav { background: var(--library); }
+.library-nav .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+.btn-library { background: var(--library); border-color: var(--library); color: #fff; }
+.btn-library:hover, .btn-library:focus { background: var(--library-dark); border-color: var(--library-dark); color: #fff; }
+.text-library { color: var(--library); }
+.stat-card { border: 0; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.stat-label { font-size: .8rem; color: #6c757d; text-transform: uppercase; letter-spacing: .04em; }
+.stat-value { font-size: 1.9rem; font-weight: 600; }
+.book-card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); color: inherit; transition: box-shadow .15s; overflow: hidden; }
+.book-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+.book-card .card-title { color: #212529; }
+.cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: #e9ecef; }
+.form-card { max-width: 760px; }
+.description { white-space: pre-line; }

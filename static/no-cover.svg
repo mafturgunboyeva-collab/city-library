@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="No cover">
+  <rect width="200" height="300" fill="#e9ecef"/>
+  <rect x="60" y="90" width="80" height="100" rx="4" fill="none" stroke="#adb5bd" stroke-width="4"/>
+  <line x1="72" y1="90" x2="72" y2="190" stroke="#adb5bd" stroke-width="4"/>
+  <text x="100" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#868e96">No cover</text>
+</svg>
